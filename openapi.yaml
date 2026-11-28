@@ -302,7 +302,10 @@ paths:
           in: path
           required: true
           description: Sender identifier, at most 64 bytes; URL-encode reserved characters.
-          schema: { type: string, minLength: 1, maxLength: 64 }
+          schema:
+            type: string
+            minLength: 1
+            x-maxBytes: 64
       responses:
         "204": { description: Sender removed or already absent; no response body }
         "400": { $ref: "#/components/responses/BadRequest" }
@@ -354,17 +357,16 @@ components:
     SenderInput:
       type: object
       required: [sender]
-      additionalProperties: false
       properties:
         sender:
           type: string
           minLength: 1
-          maxLength: 64
+          x-maxBytes: 64
           description: Trimmed by the server; at most 64 bytes.
           example: AD-SENDER
         reason:
           type: string
-          maxLength: 500
+          x-maxBytes: 500
           description: Optional; at most 500 bytes. Defaults to an empty string.
           example: Unwanted advertising
     Sender:
